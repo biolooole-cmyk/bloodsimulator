@@ -1,0 +1,604 @@
+/* Глобальні стилі - Медична лабораторія */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --lab-bg: #f5f7f9;
+    --lab-surface: #ffffff;
+    --lab-surface-alt: #fafbfc;
+    --lab-border: #e1e8ed;
+    --lab-text: #2c3e50;
+    --lab-text-secondary: #64748b;
+    --lab-accent: #2563eb;
+    --lab-accent-hover: #1d4ed8;
+    --lab-success: #10b981;
+    --lab-danger: #ef4444;
+    --lab-warning: #f59e0b;
+    --lab-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --lab-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --lab-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --lab-border-radius: 8px;
+    --lab-border-radius-lg: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    background: var(--lab-bg);
+    color: var(--lab-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.laboratory-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок */
+.lab-header {
+    background: var(--lab-surface);
+    padding: 32px;
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: var(--lab-shadow-sm);
+    margin-bottom: 24px;
+    text-align: center;
+    border: 1px solid var(--lab-border);
+}
+
+.lab-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--lab-text);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.lab-subtitle {
+    font-size: 1rem;
+    color: var(--lab-text-secondary);
+    font-weight: 400;
+}
+
+/* Основний контент */
+.lab-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    gap: 24px;
+    flex: 1;
+}
+
+/* Бічні панелі */
+.lab-panel {
+    background: var(--lab-surface);
+    padding: 24px;
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: var(--lab-shadow);
+    border: 1px solid var(--lab-border);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--lab-text);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+/* Вибір групи крові */
+.blood-group-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.group-btn {
+    background: var(--lab-surface-alt);
+    border: 2px solid var(--lab-border);
+    border-radius: var(--lab-border-radius);
+    padding: 16px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--lab-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.group-btn:hover {
+    background: var(--lab-surface);
+    border-color: var(--lab-accent);
+    box-shadow: var(--lab-shadow-sm);
+    transform: translateY(-1px);
+}
+
+.group-btn.active {
+    background: var(--lab-accent);
+    border-color: var(--lab-accent);
+    color: white;
+    box-shadow: var(--lab-shadow);
+}
+
+/* Вибір резус-фактора */
+.rh-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rh-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--lab-text-secondary);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.rh-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.rh-btn {
+    background: var(--lab-surface-alt);
+    border: 2px solid var(--lab-border);
+    border-radius: var(--lab-border-radius);
+    padding: 14px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--lab-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.rh-btn:hover {
+    background: var(--lab-surface);
+    border-color: var(--lab-accent);
+    box-shadow: var(--lab-shadow-sm);
+    transform: translateY(-1px);
+}
+
+.rh-btn.active {
+    background: var(--lab-accent);
+    border-color: var(--lab-accent);
+    color: white;
+    box-shadow: var(--lab-shadow);
+}
+
+/* Відображення вибору */
+.selection-display {
+    background: var(--lab-surface-alt);
+    border: 1px solid var(--lab-border);
+    border-radius: var(--lab-border-radius);
+    padding: 16px;
+    text-align: center;
+}
+
+.display-label {
+    font-size: 0.875rem;
+    color: var(--lab-text-secondary);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.display-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--lab-text);
+    display: block;
+}
+
+/* Центральна секція - Мікроскоп */
+.lab-center {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+}
+
+/* Таймер екстреної ситуації */
+.emergency-timer {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+    border: 3px solid #991b1b;
+    padding: 24px;
+    text-align: center;
+    animation: pulseEmergency 1s ease-in-out infinite;
+    z-index: 10;
+}
+
+@keyframes pulseEmergency {
+    0%, 100% {
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 12px 32px rgba(239, 68, 68, 0.6);
+        transform: scale(1.02);
+    }
+}
+
+.timer-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timer-display {
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    line-height: 1;
+    margin: 16px 0;
+    animation: timerPulse 1s ease-in-out infinite;
+    font-family: 'Courier New', monospace;
+}
+
+@keyframes timerPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+.timer-display.timer-critical {
+    color: #fbbf24;
+    animation: timerCritical 0.5s ease-in-out infinite;
+}
+
+@keyframes timerCritical {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 4px 8px rgba(251, 191, 36, 0.6);
+    }
+    50% {
+        transform: scale(1.15);
+        text-shadow: 0 6px 12px rgba(251, 191, 36, 0.8);
+    }
+}
+
+.timer-instruction {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: white;
+    margin-top: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.microscope-container {
+    background: var(--lab-surface);
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: var(--lab-shadow);
+    border: 1px solid var(--lab-border);
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+}
+
+.microscope-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#microscopeCanvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--lab-border-radius);
+    background: var(--lab-surface-alt);
+}
+
+.microscope-overlay {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 16px;
+    border-radius: var(--lab-border-radius);
+    box-shadow: var(--lab-shadow-sm);
+    border: 1px solid var(--lab-border);
+}
+
+.microscope-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--lab-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Статус сумісності */
+.compatibility-status {
+    background: var(--lab-surface);
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: var(--lab-shadow);
+    border: 1px solid var(--lab-border);
+    padding: 20px;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-text {
+    font-size: 1rem;
+    color: var(--lab-text);
+    font-weight: 500;
+}
+
+.compatibility-status.compatible {
+    background: #f0fdf4;
+    border-color: var(--lab-success);
+}
+
+.compatibility-status.compatible .status-text {
+    color: var(--lab-success);
+}
+
+.compatibility-status.incompatible {
+    background: #fef2f2;
+    border-color: var(--lab-danger);
+}
+
+.compatibility-status.incompatible .status-text {
+    color: var(--lab-danger);
+}
+
+/* Освітнє пояснення */
+.educational-explanation {
+    background: var(--lab-surface);
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: var(--lab-shadow);
+    border: 1px solid var(--lab-border);
+    padding: 24px;
+    margin-top: 16px;
+}
+
+.explanation-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--lab-text);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+    border-bottom: 2px solid var(--lab-border);
+    padding-bottom: 12px;
+}
+
+.explanation-content {
+    font-size: 1rem;
+    color: var(--lab-text);
+    line-height: 1.7;
+    text-align: left;
+}
+
+.explanation-content p {
+    margin-bottom: 12px;
+}
+
+.explanation-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Нижня панель з кнопками */
+.lab-controls {
+    background: var(--lab-surface);
+    border-radius: var(--lab-border-radius-lg);
+    box-shadow: var(--lab-shadow);
+    border: 1px solid var(--lab-border);
+    padding: 20px 32px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--lab-border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+    box-shadow: var(--lab-shadow-sm);
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lab-shadow);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.primary-btn {
+    background: var(--lab-accent);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--lab-accent-hover);
+}
+
+.emergency-btn {
+    background: var(--lab-warning);
+    color: white;
+}
+
+.emergency-btn:hover {
+    background: #d97706;
+}
+
+.reset-btn {
+    background: var(--lab-surface-alt);
+    color: var(--lab-text);
+    border: 1px solid var(--lab-border);
+}
+
+.reset-btn:hover {
+    background: var(--lab-surface);
+    border-color: var(--lab-text-secondary);
+}
+
+/* Адаптивність */
+@media (max-width: 1280px) {
+    .lab-layout {
+        grid-template-columns: 240px 1fr 240px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .lab-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .lab-panel {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .blood-group-selector {
+        flex: 1;
+        max-width: 300px;
+    }
+
+    .rh-selector {
+        flex: 0 0 auto;
+    }
+
+    .selection-display {
+        flex: 0 0 auto;
+        min-width: 120px;
+    }
+
+    #microscopeCanvas {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .laboratory-container {
+        padding: 16px;
+    }
+
+    .lab-header {
+        padding: 24px;
+    }
+
+    .lab-title {
+        font-size: 1.5rem;
+    }
+
+    .lab-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .lab-panel {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .blood-group-selector {
+        max-width: 100%;
+    }
+
+    .microscope-container {
+        padding: 16px;
+        min-height: 400px;
+    }
+
+    .lab-controls {
+        padding: 16px;
+        flex-direction: column;
+    }
+
+    .control-btn {
+        width: 100%;
+    }
+
+    .educational-explanation {
+        padding: 20px;
+    }
+
+    .explanation-title {
+        font-size: 1rem;
+    }
+
+    .explanation-content {
+        font-size: 0.9375rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .lab-title {
+        font-size: 1.25rem;
+    }
+
+    .panel-title {
+        font-size: 1rem;
+    }
+
+    .group-btn {
+        padding: 12px;
+        font-size: 1.125rem;
+    }
+
+    .rh-btn {
+        padding: 12px;
+        font-size: 1.25rem;
+    }
+
+    .microscope-container {
+        min-height: 300px;
+    }
+
+    .educational-explanation {
+        padding: 16px;
+    }
+}

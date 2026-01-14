@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Станція переливання крові</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="laboratory-container">
+        <header class="lab-header">
+            <h1 class="lab-title">Станція переливання крові</h1>
+            <p class="lab-subtitle">Лабораторна симуляція сумісності крові</p>
+        </header>
+
+        <main class="lab-main">
+            <div class="lab-layout">
+                <!-- Ліва панель - Донор -->
+                <aside class="lab-panel lab-panel-left">
+                    <h2 class="panel-title">Вибір групи крові донора</h2>
+                    <div class="blood-group-selector">
+                        <button class="group-btn" data-group="O">O</button>
+                        <button class="group-btn" data-group="A">A</button>
+                        <button class="group-btn" data-group="B">B</button>
+                        <button class="group-btn" data-group="AB">AB</button>
+                    </div>
+                    <div class="rh-selector">
+                        <h3 class="rh-title">Резус-фактор</h3>
+                        <div class="rh-buttons">
+                            <button class="rh-btn" data-rh="+">+</button>
+                            <button class="rh-btn" data-rh="-">−</button>
+                        </div>
+                    </div>
+                    <div class="selection-display" id="donorDisplay">
+                        <span class="display-label">Обрано:</span>
+                        <span class="display-value" id="donorValue">—</span>
+                    </div>
+                </aside>
+
+                <!-- Центр - Мікроскоп -->
+                <section class="lab-center">
+                    <div class="emergency-timer" id="emergencyTimer" style="display: none;">
+                        <div class="timer-label">ЕКСТРЕНА СИТУАЦІЯ</div>
+                        <div class="timer-display" id="timerDisplay">10</div>
+                        <div class="timer-instruction">Швидко оберіть групу крові донора!</div>
+                    </div>
+                    <div class="microscope-container">
+                        <div class="microscope-frame">
+                            <canvas id="microscopeCanvas" width="600" height="500"></canvas>
+                            <div class="microscope-overlay">
+                                <div class="microscope-label">Візуалізація сумісності</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compatibility-status" id="compatibilityStatus">
+                        <div class="status-text">Оберіть групи крові для перевірки сумісності</div>
+                    </div>
+                    <div class="educational-explanation" id="educationalExplanation" style="display: none;">
+                        <h3 class="explanation-title">Пояснення результату</h3>
+                        <div class="explanation-content" id="explanationContent"></div>
+                    </div>
+                </section>
+
+                <!-- Права панель - Реципієнт -->
+                <aside class="lab-panel lab-panel-right">
+                    <h2 class="panel-title">Вибір групи крові реципієнта</h2>
+                    <div class="blood-group-selector">
+                        <button class="group-btn" data-group="O">O</button>
+                        <button class="group-btn" data-group="A">A</button>
+                        <button class="group-btn" data-group="B">B</button>
+                        <button class="group-btn" data-group="AB">AB</button>
+                    </div>
+                    <div class="rh-selector">
+                        <h3 class="rh-title">Резус-фактор</h3>
+                        <div class="rh-buttons">
+                            <button class="rh-btn" data-rh="+">+</button>
+                            <button class="rh-btn" data-rh="-">−</button>
+                        </div>
+                    </div>
+                    <div class="selection-display" id="recipientDisplay">
+                        <span class="display-label">Обрано:</span>
+                        <span class="display-value" id="recipientValue">—</span>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Нижня панель з кнопками -->
+            <footer class="lab-controls">
+                <button class="control-btn primary-btn" id="transfuseBtn">
+                    Провести переливання
+                </button>
+                <button class="control-btn emergency-btn" id="emergencyBtn">
+                    Екстрена ситуація
+                </button>
+                <button class="control-btn reset-btn" id="resetBtn">
+                    Скинути експеримент
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <script src="scripts/bloodLogic.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
